@@ -1,0 +1,33 @@
+# Entornos virtuales y caches de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Variables de entorno y credenciales (Regla 6.1: nunca subir credenciales)
+.env
+*.env
+secrets.json
+connection_strings.*
+
+# Archivos temporales de Office y sistema operativo
+~$*.docx
+~$*.pptx
+~$*.xlsx
+*.tmp
+*.bak
+*.ldf
+*.mdf
+Thumbs.db
+.DS_Store
+
+# Configuracion local del editor
+.vscode/
+.idea/
+*.docx
+*.pptx
+*.pdf
