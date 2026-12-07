@@ -2,7 +2,7 @@
 
 **Universidad Autónoma «Gabriel René Moreno» (UAGRM)**  
 **Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones (FICCT)**  
-**Asignatura:** INF432 · Sistemas para el Soporte a la Toma de Decisiones · Gestión II/2026  
+**Asignatura:** INF432 · Sistemas para el Soporte a la Toma de Decisiones · Gestión II/2026  , fecha:07/12/2026
 **Docente:** Ing. Oscar Abuawad  
 **Grupo:** `LaMasiaFC`
 
