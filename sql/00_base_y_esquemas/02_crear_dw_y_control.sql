@@ -104,6 +104,17 @@ CREATE TABLE ctrl.silver_rechazos (
 );
 GO
 
+/* ---------------------------------------------------------------------------
+   4. Parámetros de entorno por instancia (ctrl.etl_config)
+      Permite recordar RUTA_RAW sin quemar rutas personales en el código.
+   --------------------------------------------------------------------------- */
+CREATE TABLE ctrl.etl_config (
+    clave                   NVARCHAR(80)        NOT NULL PRIMARY KEY,
+    valor                   NVARCHAR(500)       NOT NULL,
+    fecha_actualizacion     DATETIME2(3)        NOT NULL DEFAULT SYSDATETIME()
+);
+GO
+
 PRINT '====================================================';
 PRINT 'Base DW_LaMasiaFC y esquemas (ctrl, bronze, silver, gold) creados.';
 PRINT '====================================================';

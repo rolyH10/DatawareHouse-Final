@@ -30,14 +30,24 @@ BEGIN
     SET NOCOUNT ON;
 
     DECLARE @ruta_defecto NVARCHAR(500) =
-        N'C:\Users\dilex\Desktop\Mineria\DatawareHouse-Final\data\raw\';
+        N'C:\Users\Usuario\Desktop\2-2026\soporteGIT\DatawareHouse-Final\data\raw\';
 
     IF @ruta_raw IS NULL OR LTRIM(RTRIM(@ruta_raw)) = N''
-        SET @ruta_raw = @ruta_defecto;
+    BEGIN
+        THROW 50002, N'No existe RUTA_RAW configurada en ctrl.etl_config. Pase @ruta_raw = N''...\data\raw\'' o ejecute sql\reconstruir_todo.ps1.', 1;
+    END;
 
     SET @ruta_raw = LTRIM(RTRIM(@ruta_raw));
     IF RIGHT(@ruta_raw, 1) <> N'\'
         SET @ruta_raw = @ruta_raw + N'\';
+
+    MERGE ctrl.etl_config AS tgt
+    USING (SELECT N'RUTA_RAW' AS clave, @ruta_raw AS valor) AS src
+        ON tgt.clave = src.clave
+    WHEN MATCHED THEN
+        UPDATE SET valor = src.valor, fecha_actualizacion = SYSDATETIME()
+    WHEN NOT MATCHED THEN
+        INSERT (clave, valor) VALUES (src.clave, src.valor);
 
     DECLARE @batch_start    DATETIME2(3) = SYSDATETIME();
     DECLARE @step_start     DATETIME2(3);

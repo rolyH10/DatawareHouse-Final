@@ -28,6 +28,3 @@ Thumbs.db
 # Configuracion local del editor
 .vscode/
 .idea/
-*.docx
-*.pptx
-*.pdf
