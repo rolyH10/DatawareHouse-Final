@@ -103,11 +103,19 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    DECLARE @ruta_defecto NVARCHAR(500) =
-        N'C:\Users\Usuario\Desktop\2-2026\soporteGIT\DatawareHouse-Final\data\raw\';
+    IF (@ruta_raw IS NULL OR LTRIM(RTRIM(@ruta_raw)) = N'')
+       AND OBJECT_ID(N'DW_LaMasiaFC.ctrl.etl_config', N'U') IS NOT NULL
+    BEGIN
+        EXEC sp_executesql
+            N'SELECT @v = valor FROM DW_LaMasiaFC.ctrl.etl_config WHERE clave = N''RUTA_RAW'';',
+            N'@v NVARCHAR(500) OUTPUT',
+            @v = @ruta_raw OUTPUT;
+    END;
 
     IF @ruta_raw IS NULL OR LTRIM(RTRIM(@ruta_raw)) = N''
-        SET @ruta_raw = @ruta_defecto;
+    BEGIN
+        THROW 50001, N'Debe indicar @ruta_raw (ruta a la carpeta data\raw\ del repositorio) o ejecutar sql\reconstruir_todo.ps1 (o definir DW_RUTA_RAW antes de sqlcmd).', 1;
+    END;
 
     SET @ruta_raw = LTRIM(RTRIM(@ruta_raw));
     IF RIGHT(@ruta_raw, 1) <> N'\'
