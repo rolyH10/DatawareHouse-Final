@@ -30,7 +30,7 @@ BEGIN
     SET NOCOUNT ON;
 
     DECLARE @ruta_defecto NVARCHAR(500) =
-        N'C:\Users\Usuario\Desktop\2-2026\soporteGIT\DatawareHouse-Final\data\raw\';
+        N'C:\Users\dilex\Desktop\Mineria\DatawareHouse-Final\data\raw\';
 
     IF @ruta_raw IS NULL OR LTRIM(RTRIM(@ruta_raw)) = N''
         SET @ruta_raw = @ruta_defecto;
