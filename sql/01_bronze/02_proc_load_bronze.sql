@@ -29,8 +29,12 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    DECLARE @ruta_defecto NVARCHAR(500) =
-        N'C:\Users\Usuario\Desktop\2-2026\soporteGIT\DatawareHouse-Final\data\raw\';
+    IF @ruta_raw IS NULL OR LTRIM(RTRIM(@ruta_raw)) = N''
+    BEGIN
+        SELECT @ruta_raw = valor
+        FROM ctrl.etl_config
+        WHERE clave = N'RUTA_RAW';
+    END;
 
     IF @ruta_raw IS NULL OR LTRIM(RTRIM(@ruta_raw)) = N''
     BEGIN
