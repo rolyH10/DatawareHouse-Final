@@ -142,7 +142,4 @@ sqlcmd -f 65001 -S "TU_SERVIDOR" -E -C -b -i "sql/ejecutar_todo.sql"
    ```
    *(Si `DW_SERVER` no se define, los notebooks usan `localhost\ROLYDEV` por defecto).*
 
-### Paso 3: Generar / actualizar el archivo `.pbix` en Power BI Desktop
-1. Abrir **Power BI Desktop** → **Obtener datos** → **SQL Server** apuntando a tu instancia y base **`DW_LaMasiaFC`** (modo **Importar**).
-2. Cargar únicamente las tablas del esquema **`gold`** indicadas en [powerbi/DAX_y_Guia_PowerBI.md](powerbi/DAX_y_Guia_PowerBI.md), configurar el modelo estrella y crear la tabla de medidas `_Medidas`.
-3. Construir las 5 páginas siguiendo la referencia visual de [powerbi/INF432_PF_LaMasiaFC_Informes_VistaPrevia.pdf](powerbi/INF432_PF_LaMasiaFC_Informes_VistaPrevia.pdf), guardar como `powerbi/INF432_PF_LaMasiaFC_Informes.pbix` y exportar `powerbi/INF432_PF_LaMasiaFC_Informes.pdf`.
+
